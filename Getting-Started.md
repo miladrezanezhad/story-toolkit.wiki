@@ -15,7 +15,7 @@ This guide walks you through creating a complete story with characters, dialogue
 ## 📋 Prerequisites
 
 - [Installation](Installation) completed
-- Python 3.8 or higher
+- Python 3.11 or higher
 - Basic Python knowledge
 
 ---
