@@ -1,4 +1,3 @@
-## 📄 **Wiki - Getting-Started**
 
 # 🚀 Getting Started
 
@@ -8,7 +7,7 @@ Build your first story with Story Development Toolkit in 5 minutes.
 
 ## 🎯 Overview
 
-This guide walks you through creating a complete story with characters, dialogue, and coherence checking.
+This guide walks you through creating a complete story with characters, dialogue, and coherence checking. **NEW in v2.0.0:** Optional AI-powered dialogue generation!
 
 ---
 
@@ -172,6 +171,8 @@ print(hero.arc_stage)  # "challenged"
 
 ## Step 5: Generate Dialogue
 
+### Basic Dialogue (Template-based)
+
 ```python
 # Generate a conflict scene
 dialogue = toolkit.dialogue_gen.generate_dialogue(
@@ -192,6 +193,42 @@ Morgan: You left me no choice.
 Kai: There's always a choice. You just chose wrong.
 ```
 
+### Advanced Dialogue with AI (NEW in v2.0.0)
+
+```python
+from story_toolkit.llm import LLMFactory, LLMProvider
+
+# Create LLM backend (Mock for testing, no API key)
+llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
+
+# Create toolkit with LLM capabilities
+toolkit_ai = StoryToolkit(llm_backend=llm)
+
+# Generate advanced dialogue
+advanced_dialogue = toolkit_ai.dialogue_gen.generate_dialogue(
+    "Kai", "Morgan",
+    context="final_battle",
+    use_advanced=True,   # Enable AI
+    style="dramatic",    # natural, dramatic, poetic, humorous
+    num_lines=8
+)
+
+for line in advanced_dialogue:
+    print(line)
+```
+
+**Output (Mock backend example):**
+```
+Kai: I can't believe what you've done!
+Morgan: You left me no choice, Kai.
+Kai: There's always a choice. You chose wrong.
+Morgan: We'll see who was wrong in the end.
+Kai: This isn't over.
+Morgan: You're right about that.
+Kai: Next time, you won't be so lucky.
+Morgan: We'll see about that.
+```
+
 ### Dialogue Contexts
 
 | Context | Use For |
@@ -201,6 +238,15 @@ Kai: There's always a choice. You just chose wrong.
 | `emotional` | Heartfelt moments |
 | `romantic` | Love scenes |
 | `mysterious` | Suspense, intrigue |
+
+### Dialogue Styles (NEW in v2.0.0)
+
+| Style | Description |
+|-------|-------------|
+| `natural` | Everyday conversation |
+| `dramatic` | Intense, emotional scenes |
+| `poetic` | Beautiful, lyrical language |
+| `humorous` | Funny, witty exchanges |
 
 ---
 
@@ -268,7 +314,23 @@ if report['recommendations']:
 
 ---
 
-## Step 8: Save Your Story
+## Step 8: Check LLM Status (NEW in v2.0.0)
+
+```python
+# Check if LLM is configured
+status = toolkit_ai.get_llm_status()
+print(f"LLM Available: {status['available']}")
+print(f"Provider: {status.get('provider', 'None')}")
+
+# Check DialogueGenerator LLM status
+if toolkit_ai.dialogue_gen.has_llm():
+    info = toolkit_ai.dialogue_gen.get_llm_info()
+    print(f"Using {info['provider']} - {info['model']}")
+```
+
+---
+
+## Step 9: Save Your Story
 
 ```python
 # Save as JSON
@@ -288,7 +350,7 @@ print("✅ Story saved successfully!")
 
 ---
 
-## 🎯 Complete Code
+## 🎯 Complete Code (Basic)
 
 Here's everything together in one script:
 
@@ -329,10 +391,50 @@ save_story(story, "my_story.json")
 print("📁 Story saved to my_story.json")
 ```
 
-**Run it:**
+---
 
-```bash
-python my_story.py
+## 🤖 Complete Code with AI (NEW)
+
+```python
+from story_toolkit import StoryToolkit
+from story_toolkit.llm import LLMFactory, LLMProvider
+from story_toolkit.utils.helpers import save_story
+
+# 1. Create LLM backend (Mock for testing)
+llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
+
+# 2. Create toolkit with LLM
+toolkit = StoryToolkit(llm_backend=llm)
+
+# 3. Create story
+story = toolkit.create_story("fantasy", "courage", complexity=4)
+
+# 4. Add characters
+hero = toolkit.add_character_to_story(story, "Kai", "protagonist")
+hero.add_trait("brave")
+hero.add_goal("Save the kingdom")
+
+villain = toolkit.add_character_to_story(story, "Morgan", "antagonist")
+villain.add_trait("cunning")
+
+# 5. Generate advanced dialogue with AI
+advanced_dialogue = toolkit.dialogue_gen.generate_dialogue(
+    "Kai", "Morgan",
+    context="final_battle",
+    use_advanced=True,
+    style="dramatic",
+    num_lines=8
+)
+
+for line in advanced_dialogue:
+    print(line)
+
+# 6. Check LLM status
+print(f"\n🤖 LLM Status: {toolkit.get_llm_status()}")
+
+# 7. Save story
+save_story(story, "my_story_with_ai.json")
+print("📁 Story saved!")
 ```
 
 ---
@@ -348,7 +450,7 @@ python -m examples.simple_example
 # Complete demo
 python -m examples.example
 
-# Advanced features
+# Advanced features (with LLM)
 python -m examples.advanced_example
 ```
 
@@ -359,8 +461,8 @@ python -m examples.advanced_example
 Now that you've created your first story:
 
 1. Read the [API Reference](API-Reference) for detailed documentation
-2. Check out more [Examples](Examples)
-3. Learn about advanced features
+2. Check out [LLM Integration](LLM-Integration) for AI features
+3. See more [Examples](Examples)
 4. Explore the [FAQ](FAQ) for common questions
 
 ---
@@ -368,6 +470,7 @@ Now that you've created your first story:
 ## 🔗 Related Pages
 
 - [Installation](Installation)
+- [LLM Integration](LLM-Integration) (NEW)
 - [API Reference](API-Reference)
 - [Examples](Examples)
 - [FAQ](FAQ)
