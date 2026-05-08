@@ -7,14 +7,22 @@ Build your first story with Story Development Toolkit in 5 minutes.
 
 ## 🎯 Overview
 
-This guide walks you through creating a complete story with characters, dialogue, and coherence checking. **NEW in v2.0.0:** Optional AI-powered dialogue generation!
+This guide walks you through creating a complete story with characters, dialogue, and coherence checking.
+
+**Version Features:**
+- **v1.0.0**: Core features (Character, Plot, World, Dialogue)
+- **v2.0.0**: AI-powered dialogue (LLM)
+- **v2.1.0**: SQLite memory storage
+- **v2.2.0**: Export to PDF, EPUB, HTML
+- **v2.2.1**: Pre-built story templates
+- **v2.2.2**: CLI tool
 
 ---
 
 ## 📋 Prerequisites
 
 - [Installation](Installation) completed
-- Python 3.11 or higher
+- Python 3.11 or higher (3.8+ for v1.0.0)
 - Basic Python knowledge
 
 ---
@@ -24,18 +32,18 @@ This guide walks you through creating a complete story with characters, dialogue
 ```python
 from story_toolkit import StoryToolkit
 
-# Create a toolkit instance
+# Basic toolkit (v1.0.0 compatible)
 toolkit = StoryToolkit()
 ```
 
-The `StoryToolkit` class gives you access to all features in one place.
+The `StoryToolkit` class gives you access to all features.
 
 ---
 
 ## Step 2: Create a Story
 
 ```python
-# Create a fantasy story with the theme of courage
+# Create a fantasy story
 story = toolkit.create_story(
     genre="fantasy",
     theme="courage",
@@ -44,10 +52,9 @@ story = toolkit.create_story(
 
 print(story["metadata"]["genre"])      # "fantasy"
 print(story["metadata"]["theme"])      # "courage"
-print(story["metadata"]["complexity"]) # 4
 ```
 
-### Available Genres
+### Available Genres (v1.0.0)
 
 | Genre | Description |
 |-------|-------------|
@@ -57,75 +64,25 @@ print(story["metadata"]["complexity"]) # 4
 | `adventure` | Exploration, quests, treasure |
 | `sci_fi` | Technology, space, future |
 
-### Complexity Levels
-
-| Level | Description |
-|-------|-------------|
-| 1-2 | Simple story, fewer elements |
-| 3 | Balanced complexity (default) |
-| 4-5 | Rich story with many elements |
-
 ---
 
-## Step 3: Add Characters
+## Step 3: Add Characters (v1.0.0)
 
 ```python
-# Add a hero
-hero = toolkit.add_character_to_story(
-    story,
-    "Kai",
-    "protagonist"
-)
-
-# Develop the hero's personality
-hero.add_trait("brave")          # شجاع
-hero.add_trait("determined")     # مصمم
-hero.add_trait("compassionate")  # دلسوز
-
-# Add hero's goals
+# Add hero
+hero = toolkit.add_character_to_story(story, "Kai", "protagonist")
+hero.add_trait("brave")
+hero.add_trait("determined")
 hero.add_goal("Save the kingdom")
-hero.add_goal("Find the ancient artifact")
-
-# Add hero's skills
 hero.add_skill("sword_mastery")
-hero.add_skill("stealth")
-hero.add_skill("diplomacy")
 
-# Add hero's weaknesses
-hero.add_weakness("overconfidence")
-hero.add_weakness("impatience")
-
-# Add hero's fears
-hero.add_fear("failure")
-hero.add_fear("darkness")
-```
-
-```python
-# Add a villain
-villain = toolkit.add_character_to_story(
-    story,
-    "Morgan",
-    "antagonist"
-)
-
+# Add villain
+villain = toolkit.add_character_to_story(story, "Morgan", "antagonist")
 villain.add_trait("manipulative")
-villain.add_trait("charismatic")
-villain.add_trait("ruthless")
 villain.add_goal("Control the kingdom")
-villain.add_skill("strategic_planning")
-```
 
-```python
-# Add a mentor
-mentor = toolkit.add_character_to_story(
-    story,
-    "Master Yuki",
-    "mentor"
-)
-
-mentor.add_trait("wise")
-mentor.add_trait("mysterious")
-mentor.add_trait("protective")
+# Create relationship
+hero.add_relationship("Morgan", "enemy", strength=9)
 ```
 
 ### Available Roles
@@ -139,45 +96,13 @@ mentor.add_trait("protective")
 
 ---
 
-## Step 4: Create Relationships
+## Step 4: Generate Dialogue
+
+### Basic Dialogue (v1.0.0 - Template-based)
 
 ```python
-# Hero and Villain are enemies
-hero.add_relationship("Morgan", "enemy", strength=9)
-
-# Hero and Mentor
-hero.add_relationship("Master Yuki", "mentor", strength=10)
-
-# Hero's character arc stage
-print(hero.arc_stage)  # "initial"
-
-# Advance the arc
-hero.advance_arc()
-print(hero.arc_stage)  # "challenged"
-```
-
-### Relationship Types
-
-| Type | Description |
-|------|-------------|
-| `friend` | Friendly relationship |
-| `enemy` | Hostile relationship |
-| `family` | Family bond |
-| `mentor` | Teacher-student |
-| `ally` | Alliance |
-| `rival` | Competitive |
-
----
-
-## Step 5: Generate Dialogue
-
-### Basic Dialogue (Template-based)
-
-```python
-# Generate a conflict scene
 dialogue = toolkit.dialogue_gen.generate_dialogue(
-    "Kai",
-    "Morgan",
+    "Kai", "Morgan",
     context="conflict",
     mood="tense"
 )
@@ -193,40 +118,26 @@ Morgan: You left me no choice.
 Kai: There's always a choice. You just chose wrong.
 ```
 
-### Advanced Dialogue with AI (NEW in v2.0.0)
+### Advanced Dialogue with AI (v2.0.0)
 
 ```python
 from story_toolkit.llm import LLMFactory, LLMProvider
 
-# Create LLM backend (Mock for testing, no API key)
+# Create LLM backend (Mock for testing)
 llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-
-# Create toolkit with LLM capabilities
 toolkit_ai = StoryToolkit(llm_backend=llm)
 
 # Generate advanced dialogue
-advanced_dialogue = toolkit_ai.dialogue_gen.generate_dialogue(
+advanced = toolkit_ai.dialogue_gen.generate_dialogue(
     "Kai", "Morgan",
     context="final_battle",
-    use_advanced=True,   # Enable AI
-    style="dramatic",    # natural, dramatic, poetic, humorous
+    use_advanced=True,
+    style="dramatic",
     num_lines=8
 )
 
-for line in advanced_dialogue:
+for line in advanced:
     print(line)
-```
-
-**Output (Mock backend example):**
-```
-Kai: I can't believe what you've done!
-Morgan: You left me no choice, Kai.
-Kai: There's always a choice. You chose wrong.
-Morgan: We'll see who was wrong in the end.
-Kai: This isn't over.
-Morgan: You're right about that.
-Kai: Next time, you won't be so lucky.
-Morgan: We'll see about that.
 ```
 
 ### Dialogue Contexts
@@ -239,7 +150,7 @@ Morgan: We'll see about that.
 | `romantic` | Love scenes |
 | `mysterious` | Suspense, intrigue |
 
-### Dialogue Styles (NEW in v2.0.0)
+### Dialogue Styles (v2.0.0)
 
 | Style | Description |
 |-------|-------------|
@@ -250,121 +161,155 @@ Morgan: We'll see about that.
 
 ---
 
-## Step 6: Build a World
+## Step 5: Use Pre-built Templates (v2.2.1)
 
 ```python
-from story_toolkit.core.world_builder import WorldBuilder
+# Create story using Hero's Journey template (12 stages)
+story = toolkit.use_template("hero_journey", genre="fantasy", theme="redemption")
 
-world = WorldBuilder()
+# List all available templates
+templates = toolkit.list_templates()
+for t in templates:
+    print(f"{t['name']}: {t['stage_count']} stages")
+```
 
-# Create world
-world.create_world("Eldoria", "fantasy")
+**Available Templates:**
 
-# Add locations
-world.add_location("Crystal City", "Ancient metropolis", "city")
-world.add_location("Shadow Forest", "Mysterious dark forest", "forest")
-world.add_location("Thunder Mountains", "Storm-peaked mountains", "mountains")
+| Template | Genre | Stages | Description |
+|----------|-------|--------|-------------|
+| `hero_journey` | Fantasy/Adventure | 12 | Campbell's monomyth |
+| `three_act` | General | 3 | Standard 3-act structure |
+| `mystery_clues` | Mystery | 5 | Detective story structure |
+| `romance_beat` | Romance | 15 | 15-beat romance structure |
+| `horror_cycle` | Horror | 6 | Classic horror structure |
 
-# Connect locations
-world.connect_locations("Crystal City", "Shadow Forest")
-world.connect_locations("Shadow Forest", "Thunder Mountains")
+---
 
-# Add world rules
-world.add_rule("physical", "Magic flows through crystal veins")
-world.add_rule("magical", "Only eclipse-born can wield magic")
-world.add_rule("social", "The Council of Seven governs all")
+## Step 6: Save to Memory (v2.1.0)
 
-# Add a faction
-world.add_faction(
-    "Shadow Guild",
-    "Secret underground organization",
-    goals=["Control magic", "Overthrow council"]
-)
+```python
+# Enable SQLite memory
+toolkit = StoryToolkit(memory_backend="sqlite", db_path="stories.db")
 
-# World summary
-summary = world.get_world_summary()
-print(f"Locations: {summary['total_locations']}")
-print(f"Factions: {summary['total_factions']}")
-print(f"Rules: {summary['rules_count']}")
+# Create story with auto-save
+story = toolkit.create_story("fantasy", "courage", save_to_memory=True)
+
+# Add events to timeline
+toolkit.add_event(1, "Hero discovers map", "plot", 9)
+toolkit.add_event(2, "Villain attacks village", "conflict", 10)
+
+# View timeline
+for event in toolkit.get_timeline():
+    print(f"Chapter {event.chapter}: {event.description}")
 ```
 
 ---
 
-## Step 7: Check Story Coherence
+## Step 7: Export to PDF (v2.2.0)
 
 ```python
-# Check story coherence
+from story_toolkit.exporters import PDFExporter, ExportConfig, PDFStyle
+
+config = ExportConfig(
+    title="My Fantasy Story",
+    author="Kai",
+    pdf_style=PDFStyle.PRINT
+)
+exporter = PDFExporter(config)
+exporter.export(story, "my_story.pdf")
+```
+
+**PDF Styles:**
+
+| Style | Use Case |
+|-------|----------|
+| `PRINT` | Standard print books |
+| `MANUSCRIPT` | Publisher submission |
+| `EBOOK` | Screen reading |
+
+---
+
+## Step 8: Export to HTML (v2.2.0)
+
+```python
+from story_toolkit.exporters import HTMLExporter, ExportConfig, HTMLTemplate
+
+config = ExportConfig(
+    title="My Story",
+    author="Kai",
+    html_template=HTMLTemplate.MODERN
+)
+exporter = HTMLExporter(config)
+exporter.export(story, "my_story.html")
+```
+
+**HTML Templates:**
+
+| Template | Description |
+|----------|-------------|
+| `MODERN` | Responsive, colorful design |
+| `CLASSIC` | Book-style with dropcaps |
+| `DARK` | Night reading mode |
+| `MINIMAL` | Clean and lightweight |
+
+---
+
+## Step 9: Use CLI Tool (v2.2.2)
+
+```bash
+# Create a new story
+story-toolkit story new --genre fantasy --theme courage
+
+# List available templates
+story-toolkit template list
+
+# Use a template
+story-toolkit template use hero_journey --output story.json
+
+# Export to PDF (coming soon in CLI)
+```
+
+---
+
+## Step 10: Check Story Coherence (v1.0.0)
+
+```python
 report = toolkit.check_story_coherence(story)
 
-# Display overall score
 print(f"Coherence Score: {report['overall_score']:.0%}")
 
-# Check for plot holes
 if report['plot_holes']:
     print("\n⚠️ Plot Holes:")
     for hole in report['plot_holes']:
         print(f"  - {hole}")
 
-# Show recommendations
 if report['recommendations']:
     print("\n💡 Recommendations:")
     for rec in report['recommendations']:
         print(f"  - {rec}")
 ```
 
----
+**Output:**
+```
+Coherence Score: 100%
 
-## Step 8: Check LLM Status (NEW in v2.0.0)
-
-```python
-# Check if LLM is configured
-status = toolkit_ai.get_llm_status()
-print(f"LLM Available: {status['available']}")
-print(f"Provider: {status.get('provider', 'None')}")
-
-# Check DialogueGenerator LLM status
-if toolkit_ai.dialogue_gen.has_llm():
-    info = toolkit_ai.dialogue_gen.get_llm_info()
-    print(f"Using {info['provider']} - {info['model']}")
+💡 Recommendations:
+  - Story appears coherent - maintain this quality throughout!
 ```
 
 ---
 
-## Step 9: Save Your Story
+## 🎯 Complete Examples
 
-```python
-# Save as JSON
-toolkit.export_story(story, format="json", filename="my_fantasy_story")
-
-# Export as Markdown (great for GitHub)
-toolkit.export_story(story, format="markdown", filename="my_fantasy_story")
-
-# Or use utility functions
-from story_toolkit.utils.helpers import save_story, export_to_markdown
-
-save_story(story, "my_story.json")
-export_to_markdown(story, "my_story.md")
-
-print("✅ Story saved successfully!")
-```
-
----
-
-## 🎯 Complete Code (Basic)
-
-Here's everything together in one script:
+### Example 1: Basic Story (v1.0.0)
 
 ```python
 from story_toolkit import StoryToolkit
 from story_toolkit.utils.helpers import save_story
 
-# 1. Create instance
 toolkit = StoryToolkit()
-
-# 2. Create story
 story = toolkit.create_story("fantasy", "courage", complexity=4)
 
-# 3. Add characters
 hero = toolkit.add_character_to_story(story, "Kai", "protagonist")
 hero.add_trait("brave")
 hero.add_goal("Save the kingdom")
@@ -372,85 +317,98 @@ hero.add_goal("Save the kingdom")
 villain = toolkit.add_character_to_story(story, "Morgan", "antagonist")
 villain.add_trait("manipulative")
 
-# 4. Create relationship
-hero.add_relationship("Morgan", "enemy", strength=9)
-
-# 5. Generate dialogue
-dialogue = toolkit.dialogue_gen.generate_dialogue(
-    "Kai", "Morgan", context="conflict"
-)
+dialogue = toolkit.dialogue_gen.generate_dialogue("Kai", "Morgan", "conflict")
 for line in dialogue:
     print(line)
 
-# 6. Check coherence
 report = toolkit.check_story_coherence(story)
 print(f"\n✅ Coherence Score: {report['overall_score']:.0%}")
 
-# 7. Save story
 save_story(story, "my_story.json")
-print("📁 Story saved to my_story.json")
 ```
 
----
-
-## 🤖 Complete Code with AI (NEW)
+### Example 2: With AI Dialogue (v2.0.0)
 
 ```python
 from story_toolkit import StoryToolkit
 from story_toolkit.llm import LLMFactory, LLMProvider
-from story_toolkit.utils.helpers import save_story
 
-# 1. Create LLM backend (Mock for testing)
 llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-
-# 2. Create toolkit with LLM
 toolkit = StoryToolkit(llm_backend=llm)
 
-# 3. Create story
-story = toolkit.create_story("fantasy", "courage", complexity=4)
+story = toolkit.create_story("fantasy", "courage")
 
-# 4. Add characters
 hero = toolkit.add_character_to_story(story, "Kai", "protagonist")
 hero.add_trait("brave")
-hero.add_goal("Save the kingdom")
 
-villain = toolkit.add_character_to_story(story, "Morgan", "antagonist")
-villain.add_trait("cunning")
-
-# 5. Generate advanced dialogue with AI
-advanced_dialogue = toolkit.dialogue_gen.generate_dialogue(
-    "Kai", "Morgan",
+dialogue = toolkit.dialogue_gen.generate_dialogue(
+    "Kai", "Villain",
     context="final_battle",
     use_advanced=True,
     style="dramatic",
     num_lines=8
 )
 
-for line in advanced_dialogue:
+for line in dialogue:
     print(line)
 
-# 6. Check LLM status
-print(f"\n🤖 LLM Status: {toolkit.get_llm_status()}")
+print(f"LLM Status: {toolkit.get_llm_status()}")
+```
 
-# 7. Save story
-save_story(story, "my_story_with_ai.json")
-print("📁 Story saved!")
+### Example 3: With Template and Export (v2.2.1 + v2.2.0)
+
+```python
+from story_toolkit import StoryToolkit
+from story_toolkit.exporters import PDFExporter, ExportConfig, PDFStyle
+
+toolkit = StoryToolkit()
+
+# Use template
+story = toolkit.use_template("hero_journey", genre="fantasy", theme="courage")
+
+# Add custom character
+hero = toolkit.add_character_to_story(story, "Kai", "protagonist")
+hero.add_trait("brave")
+
+# Export to PDF
+config = ExportConfig(title="My Epic Story", author="Kai", pdf_style=PDFStyle.PRINT)
+exporter = PDFExporter(config)
+exporter.export(story, "epic_story.pdf")
+
+print("✅ Story created and exported!")
+```
+
+### Example 4: With Memory (v2.1.0)
+
+```python
+from story_toolkit import StoryToolkit
+
+toolkit = StoryToolkit(memory_backend="sqlite", db_path="stories.db")
+
+story = toolkit.create_story("fantasy", "courage", save_to_memory=True)
+
+toolkit.add_event(1, "Hero finds ancient map", "plot", 9)
+toolkit.add_event(2, "Villain attacks village", "conflict", 10)
+
+print("Story saved to database!")
+
+# Later, load it back
+loaded = toolkit.load_story_from_memory(toolkit.get_current_story_id())
+print(f"Loaded: {loaded['metadata']['name']}")
 ```
 
 ---
 
-## 🎮 Run Examples
-
-Explore more examples included with the toolkit:
+## 🎮 Run Built-in Examples
 
 ```bash
-# Simple example
+# Basic example (v1.0.0)
 python -m examples.simple_example
 
-# Complete demo
+# Complete demo (v1.0.0)
 python -m examples.example
 
-# Advanced features (with LLM)
+# Advanced features with LLM (v2.0.0)
 python -m examples.advanced_example
 ```
 
@@ -461,20 +419,25 @@ python -m examples.advanced_example
 Now that you've created your first story:
 
 1. Read the [API Reference](API-Reference) for detailed documentation
-2. Check out [LLM Integration](LLM-Integration) for AI features
-3. See more [Examples](Examples)
-4. Explore the [FAQ](FAQ) for common questions
+2. Check out [LLM Integration](LLM-Integration) for AI features (v2.0.0)
+3. Learn [Memory Guide](Memory-Guide) for persistence (v2.1.0)
+4. Explore [Export Guide](Export-Guide) for formats (v2.2.0)
+5. Try [Templates Guide](Templates-Guide) (v2.2.1)
+6. Use [CLI Guide](CLI-Guide) (v2.2.2)
+7. See [Examples](Examples) for more code samples
+8. Read [FAQ](FAQ) for common questions
 
 ---
 
 ## 🔗 Related Pages
 
 - [Installation](Installation)
-- [LLM Integration](LLM-Integration) (NEW)
+- [LLM Integration](LLM-Integration) (v2.0.0)
+- [Memory Guide](Memory-Guide) (v2.1.0)
+- [Export Guide](Export-Guide) (v2.2.0)
+- [Templates Guide](Templates-Guide) (v2.2.1)
+- [CLI Guide](CLI-Guide) (v2.2.2)
 - [API Reference](API-Reference)
 - [Examples](Examples)
 - [FAQ](FAQ)
 
----
-
-*Happy writing! ✍️*
