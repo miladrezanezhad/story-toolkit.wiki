@@ -1,10 +1,7 @@
 
-## 📄 **Wiki - Examples**
-
-
 # 💡 Examples
 
-Practical code examples for common use cases with Story Development Toolkit.
+Practical code examples for common use cases with Story Development Toolkit v2.0.0.
 
 ---
 
@@ -20,6 +17,8 @@ Practical code examples for common use cases with Story Development Toolkit.
 - [Character Ensemble](#character-ensemble)
 - [Dialogue Scene](#dialogue-scene)
 - [Coherence Check](#coherence-check)
+- **[NEW] Advanced Dialogue with AI** — v2.0.0 feature
+- **[NEW] LLM Integration** — v2.0.0 feature
 
 ---
 
@@ -503,6 +502,158 @@ for char1, char2, context, mood, purpose in scenes:
 
 ---
 
+## 🔥 NEW: Advanced Dialogue with AI (v2.0.0)
+
+Generate natural, dramatic, or poetic dialogues using AI.
+
+```python
+from story_toolkit import StoryToolkit
+from story_toolkit.llm import LLMFactory, LLMProvider
+
+# Create LLM backend (Mock for testing, no API key)
+llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
+
+# Create toolkit with LLM
+toolkit = StoryToolkit(llm_backend=llm)
+
+# Advanced dialogue with different styles
+styles = ["natural", "dramatic", "poetic", "humorous"]
+
+for style in styles:
+    print(f"\n{'='*50}")
+    print(f"🎭 Style: {style.upper()}")
+    print(f"{'='*50}")
+    
+    dialogue = toolkit.dialogue_gen.generate_dialogue(
+        "Knight", "Dragon",
+        context="final_battle",
+        use_advanced=True,    # Enable AI
+        style=style,
+        num_lines=5
+    )
+    
+    for line in dialogue:
+        print(f"  {line}")
+
+# Check LLM status
+status = toolkit.get_llm_status()
+print(f"\n🤖 LLM Status: {status}")
+
+# Generate monologue with AI
+monologue = toolkit.dialogue_gen.generate_monologue(
+    "Hero", "destiny",
+    mood="reflective",
+    use_advanced=True
+)
+
+print("\n💭 Hero's Monologue:")
+for line in monologue:
+    print(f"  {line}")
+```
+
+**Output (Mock backend example):**
+```
+==================================================
+🎭 Style: NATURAL
+==================================================
+  Knight: Hello Dragon.
+  Dragon: Knight. I've been expecting you.
+  Knight: Then you know why I'm here.
+  Dragon: Yes. The time has come.
+  Knight: Let's begin, then.
+
+==================================================
+🎭 Style: DRAMATIC
+==================================================
+  Knight: I can't believe what you've done!
+  Dragon: You left me no choice, Knight.
+  Knight: There's always a choice. You chose wrong.
+  Dragon: We'll see who was wrong in the end.
+  Knight: This isn't over.
+
+🤖 LLM Status: {'available': True, 'provider': 'mock'}
+```
+
+---
+
+## 🔥 NEW: LLM Integration (v2.0.0)
+
+Complete example of integrating with different LLM backends.
+
+```python
+from story_toolkit import StoryToolkit
+from story_toolkit.llm import LLMFactory, LLMProvider
+
+# ============================================
+# 1. Mock Backend (Testing - No API Key)
+# ============================================
+print("1️⃣ Mock Backend (for testing)")
+llm_mock = LLMFactory.create_backend(provider=LLMProvider.MOCK)
+toolkit_mock = StoryToolkit(llm_backend=llm_mock)
+
+dialogue = toolkit_mock.generate_advanced_dialogue(
+    "Hero", "Villain",
+    context="conflict",
+    style="dramatic"
+)
+print(f"  Mock dialogue: {dialogue[0][:50]}...")
+
+# ============================================
+# 2. OpenAI Backend (requires API key)
+# ============================================
+print("\n2️⃣ OpenAI Backend (requires API key)")
+# Uncomment to use
+# llm_openai = LLMFactory.create_backend(
+#     provider=LLMProvider.OPENAI,
+#     api_key="sk-...",
+#     model="gpt-3.5-turbo",
+#     temperature=0.8
+# )
+# toolkit_openai = StoryToolkit(llm_backend=llm_openai)
+# dialogue = toolkit_openai.generate_advanced_dialogue("Knight", "Dragon", "battle")
+
+# ============================================
+# 3. Local Backend (Ollama - Free)
+# ============================================
+print("3️⃣ Local Backend (Ollama - Free)")
+print("  First install Ollama: https://ollama.ai/")
+print("  Then: ollama pull llama2")
+# Uncomment to use
+# llm_local = LLMFactory.create_backend(
+#     provider=LLMProvider.LOCAL,
+#     model="llama2",
+#     temperature=0.7
+# )
+# toolkit_local = StoryToolkit(llm_backend=llm_local)
+
+# ============================================
+# 4. Check LLM Status
+# ============================================
+print("\n4️⃣ LLM Status Check")
+status = toolkit_mock.get_llm_status()
+print(f"  Available: {status['available']}")
+print(f"  Provider: {status.get('provider', 'None')}")
+print(f"  Model: {status.get('model', 'None')}")
+
+# ============================================
+# 5. Generate Full Story with Advanced Dialogue
+# ============================================
+print("\n5️⃣ Generate Full Story with AI Dialogue")
+story = toolkit_mock.generate_full_story(
+    genre="fantasy",
+    theme="redemption",
+    num_characters=3,
+    use_advanced_dialogue=True
+)
+
+print(f"  Story ID: {story['metadata'].get('id', 'N/A')}")
+print(f"  Characters: {len(story['characters'])}")
+print(f"  Dialogue scenes: {len(story.get('dialogue_scenes', []))}")
+print(f"  Coherence: {story.get('coherence_report', {}).get('overall_score', 0):.0%}")
+```
+
+---
+
 ## Coherence Check
 
 Analyze story coherence with detailed reporting.
@@ -580,15 +731,29 @@ python -m examples.simple_example
 # Complete demo - all features
 python -m examples.example
 
-# Advanced features - deep dive
+# Advanced features - deep dive (v2.0.0 includes LLM examples)
 python -m examples.advanced_example
 ```
+
+---
+
+## 📊 v2.0.0 New Features Summary
+
+| Feature | Example |
+|---------|---------|
+| **LLM Backends** | `LLMFactory.create_backend(provider=LLMProvider.OPENAI)` |
+| **Advanced Dialogue** | `generate_dialogue(..., use_advanced=True, style="dramatic")` |
+| **Dialogue Styles** | `style="natural", "dramatic", "poetic", "humorous"` |
+| **LLM Status** | `toolkit.get_llm_status()` |
+| **Advanced Monologue** | `generate_monologue(..., use_advanced=True)` |
+| **Full Story with AI** | `generate_full_story(..., use_advanced_dialogue=True)` |
 
 ---
 
 ## 🔗 Related Pages
 
 - [Getting Started](Getting-Started)
+- [LLM Integration](LLM-Integration) (NEW)
 - [API Reference](API-Reference)
 - [Installation](Installation)
 - [FAQ](FAQ)
