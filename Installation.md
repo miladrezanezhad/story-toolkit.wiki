@@ -13,19 +13,22 @@ Follow these steps to install Story Development Toolkit on your system.
 | pip | Latest version |
 | Git | Optional (for cloning) |
 
-> **Note:** v2.0.0 requires Python 3.11+. If you need Python 3.8-3.10, please use v1.0.0.
+> **Note:** v2.0.0+ requires Python 3.11+. If you need Python 3.8-3.10, please use v1.0.0:
+> ```bash
+> pip install story-toolkit==1.0.0
+> ```
 
 ---
 
 ## 🔧 Method 1: Install from PyPI (Recommended)
 
-### Basic Installation (No LLM)
+### Basic Installation (v1.0.0 compatible)
 
 ```bash
 pip install story-toolkit
 ```
 
-### With LLM Support (NEW in v2.0.0)
+### With LLM Support (v2.0.0)
 
 ```bash
 # OpenAI support (GPT-4, GPT-3.5)
@@ -38,6 +41,20 @@ pip install story-toolkit[anthropic]
 pip install story-toolkit[local]
 
 # All LLM backends
+pip install story-toolkit[llm]
+```
+
+### With Export Support (v2.2.0)
+
+```bash
+# PDF and EPUB export
+pip install story-toolkit[export]
+```
+
+### Complete Installation (v2.2.2)
+
+```bash
+# Everything: LLM + Export + all features
 pip install story-toolkit[all]
 ```
 
@@ -47,7 +64,7 @@ pip install story-toolkit[all]
 from story_toolkit import StoryToolkit
 
 toolkit = StoryToolkit()
-print("✅ Story Development Toolkit installed successfully!")
+print(f"✅ Story Toolkit v{toolkit.__version__} installed!")
 ```
 
 ---
@@ -77,7 +94,7 @@ With this method, any changes you make to the source code will be reflected imme
 
 ---
 
-## 🤖 LLM Backend Setup (Optional)
+## 🤖 LLM Backend Setup (Optional - v2.0.0)
 
 ### OpenAI Setup
 
@@ -102,11 +119,12 @@ toolkit = StoryToolkit(llm_backend=llm)
 ### Local LLM Setup (Ollama - Free)
 
 ```bash
-# Install Ollama
-# Visit https://ollama.ai/ for installation instructions
+# Install Ollama from https://ollama.ai/
 
-# Pull a model
-ollama pull llama2
+# Pull a model (choose one)
+ollama pull llama2      # ~3.8 GB
+ollama pull mistral     # ~4.1 GB
+ollama pull phi         # ~1.6 GB (lightweight)
 ```
 
 ```python
@@ -138,7 +156,7 @@ toolkit = StoryToolkit(llm_backend=llm)
 
 ## 📚 Dependencies
 
-### Core Dependencies
+### Core Dependencies (v1.0.0+)
 
 | Package | Version | Purpose |
 |---------|---------|---------|
@@ -148,13 +166,15 @@ toolkit = StoryToolkit(llm_backend=llm)
 | `pydantic` | >=2.5.0 | Data validation |
 | `pyyaml` | >=6.0 | YAML file support |
 
-### Optional LLM Dependencies
+### Optional Dependencies by Version
 
-| Package | For | Installation |
-|---------|-----|--------------|
-| `openai` | OpenAI GPT models | `pip install story-toolkit[openai]` |
-| `anthropic` | Claude models | `pip install story-toolkit[anthropic]` |
-| `ollama` | Local models (free) | `pip install story-toolkit[local]` |
+| Version | Feature | Package | Installation |
+|---------|---------|---------|--------------|
+| v2.0.0 | OpenAI | `openai>=1.0.0` | `[openai]` |
+| v2.0.0 | Anthropic | `anthropic>=0.18.0` | `[anthropic]` |
+| v2.0.0 | Local LLM | `ollama>=0.1.0` | `[local]` |
+| v2.2.0 | PDF Export | `reportlab>=4.0` | `[export]` |
+| v2.2.0 | EPUB Export | `ebooklib>=0.18` | `[export]` |
 
 All core dependencies are automatically installed with `pip install story-toolkit`.
 
@@ -162,7 +182,7 @@ All core dependencies are automatically installed with `pip install story-toolki
 
 ## ✅ Verifying the Installation
 
-### Quick Test
+### Quick Test (v1.0.0 - v2.2.2)
 
 ```python
 from story_toolkit import StoryToolkit
@@ -177,27 +197,36 @@ print(f"✅ Version: {toolkit.__version__}")
 # Run all tests
 pytest tests/ -v
 
-# Run core tests
+# Core tests (v1.0.0)
 python -m tests.test_core
 
-# Run generator tests
+# Generator tests (v1.0.0)
 python -m tests.test_generators
 
-# Run LLM tests (requires LLM backend)
+# LLM tests (v2.0.0)
 python tests/test_llm_quick/test_quick_verify.py
+
+# Memory tests (v2.1.0)
+python tests/v2_1/test_memory.py
+
+# Exporter tests (v2.2.0)
+python tests/v2_2/test_exporters.py
+
+# Template tests (v2.2.1)
+python tests/v2_2_1/test_templates.py
+
+# CLI tests (v2.2.2)
+python tests/v2_2_2/test_cli.py
 ```
 
 **Expected Output:**
-
 ```
-🧪 STORY TOOLKIT v2.0.0 - CORE TESTS
-========================================
-✅ StoryEngine tests passed!
-✅ Character tests passed!
-✅ Plot tests passed!
-✅ WorldBuilder tests passed!
-========================================
 ✅ All core tests passed!
+✅ LLM layer tests passed!
+✅ Memory tests passed!
+✅ Exporter tests passed!
+✅ Template tests passed!
+✅ CLI tests passed!
 ```
 
 ---
@@ -212,20 +241,27 @@ from story_toolkit import StoryToolkit
 # Create toolkit instance
 toolkit = StoryToolkit()
 
-# Create a simple story
+# Create a simple story (v1.0.0)
 story = toolkit.create_story(genre="adventure", theme="discovery")
 
-# Add a character
+# Add a character (v1.0.0)
 hero = toolkit.add_character_to_story(story, "Test Hero", "protagonist")
 hero.add_trait("brave")
 
-# Generate dialogue
+# Generate dialogue (v1.0.0)
 dialogue = toolkit.dialogue_gen.generate_dialogue("Test Hero", "Villain", context="conflict")
 
 print(f"✅ Story created: {story['metadata']['genre']}")
 print(f"✅ Hero created: {hero.name}")
 print(f"✅ Dialogue: {dialogue[0]}")
 print("✅ Installation successful!")
+
+# Optional: Test new features (v2.2.2)
+print("\n🎉 New features available:")
+print("   - LLM: pip install story-toolkit[openai]")
+print("   - Memory: toolkit = StoryToolkit(memory_backend='sqlite')")
+print("   - Templates: story = toolkit.use_template('hero_journey')")
+print("   - CLI: story-toolkit story new --genre fantasy --theme courage")
 ```
 
 Run it:
@@ -261,7 +297,7 @@ pip install --user story-toolkit
 # Check your Python version
 python --version
 
-# v2.0.0 requires 3.11+
+# v2.0.0+ requires 3.11+
 # If below 3.11, install v1.0.0 instead:
 pip install story-toolkit==1.0.0
 ```
@@ -270,9 +306,16 @@ pip install story-toolkit==1.0.0
 
 ```bash
 # Install the specific backend
-pip install story-toolkit[openai]   # For OpenAI
-pip install story-toolkit[anthropic] # For Anthropic
-pip install story-toolkit[local]     # For local models
+pip install story-toolkit[openai]    # For OpenAI
+pip install story-toolkit[anthropic]  # For Anthropic
+pip install story-toolkit[local]      # For local models
+```
+
+### Issue: reportlab or ebooklib not found
+
+```bash
+# Install export dependencies
+pip install story-toolkit[export]
 ```
 
 ### Issue: Module not found
@@ -288,25 +331,36 @@ pip install story-toolkit
 
 ---
 
-## 🔄 Upgrading from v1.0.0
+## 🔄 Upgrading Guide
+
+### From v1.0.0 to v2.2.2
+
+**No breaking changes!** All your v1.0.0 code will continue to work.
 
 ```bash
-# Upgrade to v2.0.0
+# Upgrade to latest version
 pip install --upgrade story-toolkit
 
 # Verify version
 pip show story-toolkit
 ```
 
-**No breaking changes!** All your v1.0.0 code will continue to work.
+### To use new features (optional):
 
-To use new LLM features:
 ```python
-# Optional: Add LLM for enhanced capabilities
+# v2.0.0 - Add LLM for enhanced capabilities
 from story_toolkit.llm import LLMFactory, LLMProvider
-
 llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
 toolkit = StoryToolkit(llm_backend=llm)
+
+# v2.1.0 - Enable memory
+toolkit = StoryToolkit(memory_backend="sqlite", db_path="stories.db")
+
+# v2.2.1 - Use templates
+story = toolkit.use_template("hero_journey")
+
+# v2.2.2 - Use CLI
+# $ story-toolkit story new --genre fantasy --theme courage
 ```
 
 ---
@@ -324,16 +378,24 @@ pip uninstall story-toolkit
 After installation:
 
 1. Read the [Getting Started](Getting-Started) guide
-2. Check out [LLM Integration](LLM-Integration) for AI features
-3. Browse the [API Reference](API-Reference)
-4. See [Examples](Examples) for code samples
+2. Check out [LLM Integration](LLM-Integration) for AI features (v2.0.0)
+3. Learn about [Memory Guide](Memory-Guide) (v2.1.0)
+4. Explore [Export Guide](Export-Guide) (v2.2.0)
+5. Try [Templates Guide](Templates-Guide) (v2.2.1)
+6. Use [CLI Guide](CLI-Guide) (v2.2.2)
+7. Browse the [API Reference](API-Reference)
+8. See [Examples](Examples) for code samples
 
 ---
 
 ## 🔗 Related Pages
 
 - [Getting Started](Getting-Started)
-- [LLM Integration](LLM-Integration) (NEW)
+- [LLM Integration](LLM-Integration) (v2.0.0)
+- [Memory Guide](Memory-Guide) (v2.1.0)
+- [Export Guide](Export-Guide) (v2.2.0)
+- [Templates Guide](Templates-Guide) (v2.2.1)
+- [CLI Guide](CLI-Guide) (v2.2.2)
 - [API Reference](API-Reference)
 - [FAQ](FAQ)
 - [GitHub Repository](https://github.com/miladrezanezhad/story-toolkit)
