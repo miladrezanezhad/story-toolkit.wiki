@@ -1,7 +1,7 @@
 
 # ❓ Frequently Asked Questions
 
-Common questions and answers about Story Development Toolkit v2.0.0.
+Common questions and answers about Story Development Toolkit v2.2.2.
 
 ---
 
@@ -9,7 +9,15 @@ Common questions and answers about Story Development Toolkit v2.0.0.
 
 ### What is Story Development Toolkit?
 
-Story Development Toolkit is a comprehensive Python library that helps writers and developers generate engaging and coherent stories. It provides tools for character creation, plot generation, dialogue writing, world building, and story coherence analysis. **NEW in v2.0.0:** Optional LLM integration for advanced dialogue generation!
+Story Development Toolkit is a comprehensive Python library that helps writers and developers generate engaging and coherent stories. It provides tools for character creation, plot generation, dialogue writing, world building, story coherence analysis, memory storage, export capabilities, templates, and CLI.
+
+**Version features:**
+- **v1.0.0**: Core features
+- **v2.0.0**: LLM integration for advanced dialogue
+- **v2.1.0**: SQLite memory storage
+- **v2.2.0**: Export to PDF, EPUB, HTML
+- **v2.2.1**: 5 pre-built story templates
+- **v2.2.2**: CLI tool
 
 ### Is it free to use?
 
@@ -17,7 +25,7 @@ Yes! Story Development Toolkit is completely free and open-source under the MIT 
 
 ### What Python version do I need?
 
-**v2.0.0 requires Python 3.11 or higher.** If you need Python 3.8-3.10, please use v1.0.0.
+**v2.0.0+ requires Python 3.11 or higher.** If you need Python 3.8-3.10, please use v1.0.0:
 
 ```bash
 pip install story-toolkit==1.0.0
@@ -25,15 +33,15 @@ pip install story-toolkit==1.0.0
 
 ### Does it require an API key or internet connection?
 
-**No.** Everything runs locally on your machine for basic features. The optional LLM features (v2.0.0) do require API keys for OpenAI/Anthropic, but local LLM (Ollama) works completely offline and free!
+**No for basic features.** Everything runs locally. The optional LLM features (v2.0.0) require API keys for OpenAI/Anthropic, but local LLM (Ollama) works completely offline and free!
 
 ### Can I use it for commercial projects?
 
-Absolutely! The MIT License allows commercial use. You can integrate it into your applications, games, or writing tools.
+Absolutely! The MIT License allows commercial use.
 
 ---
 
-## 🤖 LLM & AI Features (NEW in v2.0.0)
+## 🤖 LLM & AI Features (v2.0.0)
 
 ### What is LLM support?
 
@@ -43,9 +51,9 @@ LLM (Large Language Model) support allows you to use AI models like OpenAI's GPT
 
 | Backend | API Key Required | Cost |
 |---------|------------------|------|
-| **Mock** | ❌ No | Free (for testing) |
-| **OpenAI** | ✅ Yes | Paid (per token) |
-| **Anthropic** | ✅ Yes | Paid (per token) |
+| **Mock** | ❌ No | Free (testing) |
+| **OpenAI** | ✅ Yes | Paid |
+| **Anthropic** | ✅ Yes | Paid |
 | **Local (Ollama)** | ❌ No | **Free!** |
 
 ### How do I use LLM features?
@@ -54,13 +62,9 @@ LLM (Large Language Model) support allows you to use AI models like OpenAI's GPT
 from story_toolkit import StoryToolkit
 from story_toolkit.llm import LLMFactory, LLMProvider
 
-# Create backend (Mock for testing, no API key)
 llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-
-# Create toolkit with LLM
 toolkit = StoryToolkit(llm_backend=llm)
 
-# Generate advanced dialogue
 dialogue = toolkit.dialogue_gen.generate_dialogue(
     "Hero", "Villain",
     use_advanced=True,
@@ -80,92 +84,143 @@ dialogue = toolkit.dialogue_gen.generate_dialogue(
 
 ### Can I use local free LLMs?
 
-Yes! With Ollama, you can run models like Llama 2, Mistral, or Phi completely free and offline:
+Yes! With Ollama:
 
 ```bash
-# Install Ollama
 ollama pull llama2
+```
 
-# Use in code
+```python
 llm = LLMFactory.create_backend(
     provider=LLMProvider.LOCAL,
     model="llama2"
 )
 ```
 
-### How do I check if LLM is working?
+### Is v1.0.0 code compatible with v2.x.x?
 
-```python
-status = toolkit.get_llm_status()
-print(status)  # {'available': True, 'provider': 'mock', 'model': 'mock'}
-
-# Check DialogueGenerator
-if toolkit.dialogue_gen.has_llm():
-    info = toolkit.dialogue_gen.get_llm_info()
-    print(f"Using {info['provider']}")
-```
-
-### Is v1.0.0 code still compatible with v2.0.0?
-
-**Yes! 100% backward compatible.** All your existing v1.0.0 code will work unchanged. LLM features are completely optional.
+**Yes! 100% backward compatible.** All v1.0.0 code works unchanged in v2.2.2.
 
 ---
 
-## 🎯 Features & Capabilities
+## 💾 Memory Features (v2.1.0)
 
-### What genres are supported?
+### What is SQLite memory?
 
-Five genres are supported out of the box:
+SQLite memory allows you to permanently save stories to a database file. Stories persist even after closing Python.
 
-| Genre | Plot Style |
-|-------|------------|
-| `fantasy` | Hero's Journey |
-| `mystery` | Investigation |
-| `romance` | Relationship Development |
-| `adventure` | Quest/Expedition |
-| `sci_fi` | Discovery/Contact |
-
-### How many characters can I create?
-
-There is no limit. You can create as many characters as your story needs.
-
-### Does it generate full stories automatically?
-
-Yes! Use `generate_full_story()` to create a complete story with characters, plot, dialogue, and coherence checking — all in one call.
+### How do I use memory?
 
 ```python
-# Basic (v1 style)
-story = toolkit.generate_full_story("fantasy", "courage", num_characters=4)
+toolkit = StoryToolkit(memory_backend="sqlite", db_path="stories.db")
+story = toolkit.create_story("fantasy", "courage", save_to_memory=True)
 
-# With AI dialogue (NEW in v2)
-story = toolkit.generate_full_story(
-    "fantasy", "courage", 
-    num_characters=4,
-    use_advanced_dialogue=True
-)
+# Add events to timeline
+toolkit.add_event(1, "Hero finds map", "plot", 9)
+
+# View timeline
+for event in toolkit.get_timeline():
+    print(f"Chapter {event.chapter}: {event.description}")
+
+# List all saved stories
+for s in toolkit.list_stored_stories():
+    print(s.name)
 ```
+
+---
+
+## 📄 Export Features (v2.2.0)
+
+### What formats can I export to?
+
+| Format | Use Case |
+|--------|----------|
+| **PDF** | Print books, publishers, screen reading |
+| **EPUB** | eBooks (Amazon, Kobo, Apple Books) |
+| **HTML** | Web pages (4 templates) |
+| **JSON** | Raw data |
+| **Markdown** | Readable text |
+
+### How do I export to PDF?
+
+```python
+from story_toolkit.exporters import PDFExporter, ExportConfig, PDFStyle
+
+config = ExportConfig(title="My Story", author="Me", pdf_style=PDFStyle.PRINT)
+exporter = PDFExporter(config)
+exporter.export(story, "my_story.pdf")
+```
+
+### What PDF styles are available?
+
+| Style | Use Case |
+|-------|----------|
+| `PRINT` | Standard print books |
+| `MANUSCRIPT` | Publisher submission |
+| `EBOOK` | Screen reading |
+
+---
+
+## 📋 Templates (v2.2.1)
+
+### What templates are available?
+
+| Template | Stages | Genre |
+|----------|--------|-------|
+| `hero_journey` | 12 | Fantasy/Adventure |
+| `three_act` | 3 | General |
+| `mystery_clues` | 5 | Mystery |
+| `romance_beat` | 15 | Romance |
+| `horror_cycle` | 6 | Horror |
+
+### How do I use templates?
+
+```python
+story = toolkit.use_template("hero_journey", genre="fantasy", theme="redemption")
+templates = toolkit.list_templates()
+```
+
+---
+
+## 💻 CLI Tool (v2.2.2)
+
+### What CLI commands are available?
+
+```bash
+# Story management
+story-toolkit story new --genre fantasy --theme courage
+story-toolkit story list
+
+# Template management
+story-toolkit template list
+story-toolkit template use hero_journey
+```
+
+### How do I install the CLI?
+
+```bash
+pip install story-toolkit
+```
+
+The `story-toolkit` command is automatically added to your PATH.
 
 ---
 
 ## 🔧 Installation & Setup
 
-### How do I install v2.0.0?
+### How do I install with all features?
 
 ```bash
-# Basic installation (no LLM)
-pip install story-toolkit
-
-# With OpenAI support
-pip install story-toolkit[openai]
-
-# With Anthropic support
-pip install story-toolkit[anthropic]
-
-# With local LLM support (free)
-pip install story-toolkit[local]
-
-# All backends
 pip install story-toolkit[all]
+```
+
+### How do I install specific features?
+
+```bash
+pip install story-toolkit[openai]      # OpenAI only
+pip install story-toolkit[anthropic]   # Anthropic only
+pip install story-toolkit[local]       # Local LLM only
+pip install story-toolkit[export]      # PDF/EPUB export only
 ```
 
 ### How do I upgrade from v1.0.0?
@@ -176,75 +231,9 @@ pip install --upgrade story-toolkit
 
 No code changes needed! Your existing code continues to work.
 
-### Why am I getting "Module not found" errors for LLM?
-
-You need to install the specific backend:
-
-```bash
-# For OpenAI
-pip install story-toolkit[openai]
-
-# For Anthropic
-pip install story-toolkit[anthropic]
-
-# For local LLM
-pip install story-toolkit[local]
-```
-
 ### Does it work on Windows/Mac/Linux?
 
-Yes! It works on all major operating systems: Windows, macOS, and Linux.
-
----
-
-## 💡 Usage & Examples
-
-### How do I create my first story with AI?
-
-```python
-from story_toolkit import StoryToolkit
-from story_toolkit.llm import LLMFactory, LLMProvider
-
-# Setup LLM (Mock for testing)
-llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-toolkit = StoryToolkit(llm_backend=llm)
-
-# Create story with AI dialogue
-story = toolkit.generate_full_story(
-    genre="fantasy",
-    theme="courage",
-    use_advanced_dialogue=True
-)
-
-# Generate advanced dialogue
-dialogue = toolkit.generate_advanced_dialogue(
-    "Hero", "Villain",
-    context="battle",
-    style="dramatic"
-)
-```
-
-### Can I mix basic and advanced dialogue?
-
-Yes! The `use_advanced` parameter lets you choose per call:
-
-```python
-# Template-based (v1 style)
-basic = toolkit.dialogue_gen.generate_dialogue("A", "B", use_advanced=False)
-
-# AI-powered (v2 style)
-advanced = toolkit.dialogue_gen.generate_dialogue("A", "B", use_advanced=True)
-```
-
-### How do I export my story?
-
-```python
-# As JSON
-toolkit.export_story(story, format="json", filename="my_story")
-
-# As Markdown
-toolkit.export_story(story, format="markdown", filename="my_story")
-```
+Yes! It works on all major operating systems.
 
 ---
 
@@ -252,92 +241,56 @@ toolkit.export_story(story, format="markdown", filename="my_story")
 
 ### The coherence score is 0%. Is that normal?
 
-The coherence checker is designed to find issues in sample data. A low score means it detected problems — that's what it's for! Use the recommendations to improve your story.
+The coherence checker finds issues in sample data. A low score means it detected problems — use the recommendations to improve your story.
 
 ### Why are LLM dialogues not working?
 
-1. Check if LLM backend is configured:
-   ```python
-   print(toolkit.get_llm_status())
-   ```
+1. Check LLM status: `print(toolkit.get_llm_status())`
+2. For OpenAI/Anthropic, verify API key
+3. For local LLM, ensure Ollama is running: `ollama list`
 
-2. For OpenAI/Anthropic, verify your API key:
-   ```python
-   import os
-   print(os.environ.get("OPENAI_API_KEY"))
-   ```
+### Why can't I find `story-toolkit` command?
 
-3. For local LLM, ensure Ollama is running:
-   ```bash
-   ollama list
-   ```
+Reinstall with: `pip install --upgrade story-toolkit`
 
-### How do I run the included examples?
-
-```bash
-# Basic examples (v1)
-python -m examples.simple_example
-python -m examples.example
-
-# Advanced examples with LLM (v2)
-python -m examples.advanced_example
-```
+Or run with: `python -m story_toolkit.cli.main --help`
 
 ### "No module named story_toolkit.llm"
 
-Make sure you have the latest version:
-
-```bash
-pip install --upgrade story-toolkit
-```
+Update to latest version: `pip install --upgrade story-toolkit`
 
 ---
 
-## 🔄 Upgrading from v1.0.0
+## 🔄 Upgrading Guide
 
-### Will my existing code break?
+### From v1.0.0 to v2.2.2
 
-**No.** v2.0.0 is fully backward compatible. All your v1.0.0 code will work exactly as before.
-
-### How do I start using LLM features?
-
-You don't need to change existing code. Just optionally add LLM:
+**No breaking changes!** All v1.0.0 code works unchanged.
 
 ```python
-# Old code still works
+# This v1.0.0 code still works in v2.2.2
+from story_toolkit import StoryToolkit
 toolkit = StoryToolkit()
 story = toolkit.create_story("fantasy", "courage")
-
-# New: Add LLM for enhanced features (optional)
-from story_toolkit.llm import LLMFactory, LLMProvider
-llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-toolkit_ai = StoryToolkit(llm_backend=llm)
 ```
 
-### What's new in v2.0.0?
+### To use new features (optional):
 
-- ✅ Optional LLM integration
-- ✅ 4 LLM backends (Mock, OpenAI, Anthropic, Local)
-- ✅ Advanced dialogue with styles
-- ✅ New methods: `get_llm_status()`, `has_llm()`, `get_llm_info()`
-- ✅ Python 3.11+ requirement
-- ✅ 100% backward compatible
+```python
+# v2.0.0 - Add LLM
+from story_toolkit.llm import LLMFactory, LLMProvider
+llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
+toolkit = StoryToolkit(llm_backend=llm)
 
----
+# v2.1.0 - Add Memory
+toolkit = StoryToolkit(memory_backend="sqlite")
 
-## 🤝 Contributing
+# v2.2.1 - Use Templates
+story = toolkit.use_template("hero_journey")
 
-### How can I contribute?
-
-See the [CONTRIBUTING.md](https://github.com/miladrezanezhad/story-toolkit/blob/main/CONTRIBUTING.md) file on GitHub for guidelines.
-
-### How do I report a bug?
-
-Open an [Issue](https://github.com/miladrezanezhad/story-toolkit/issues) on GitHub with:
-- Python version
-- Error message
-- Steps to reproduce
-- Whether you're using LLM features
+# v2.2.2 - Use CLI
+# $ story-toolkit story new --genre fantasy --theme courage
+```
 
 ---
 
@@ -346,9 +299,13 @@ Open an [Issue](https://github.com/miladrezanezhad/story-toolkit/issues) on GitH
 ### Where can I find full documentation?
 
 - 📖 [API Reference](API-Reference) — Complete API docs
-- 🚀 [Getting Started](Getting-Started) — Quick start guide
+- 🚀 [Getting Started](Getting-Started) — Quick start
 - 💡 [Examples](Examples) — Code examples
-- 🤖 [LLM Integration](LLM-Integration) — AI features guide (NEW)
+- 🤖 [LLM Integration](LLM-Integration) — AI features
+- 💾 [Memory Guide](Memory-Guide) — SQLite storage
+- 📄 [Export Guide](Export-Guide) — PDF, EPUB, HTML
+- 📋 [Templates Guide](Templates-Guide) — Story structures
+- 💻 [CLI Guide](CLI-Guide) — Command line
 - 🇬🇧 [English Docs](https://miladrezanezhad.github.io/story-toolkit/eng/)
 - 🇮🇷 [مستندات فارسی](https://miladrezanezhad.github.io/story-toolkit/fa-ir/)
 
@@ -362,15 +319,15 @@ Yes! Full documentation is available in English and Persian (فارسی).
 
 ### What's coming next?
 
-- **v2.1.0 planned:**
-  - Export to EPUB/PDF formats
+- **v2.3.0 planned:**
   - More LLM backends (Google Gemini, Cohere)
-  - Pre-built story templates
+  - Batch story generation
+  - Story templates gallery
 
 - **v3.0.0 planned:**
-  - Long-term memory with SQLite
   - Vector database for semantic search
-  - Web-based story editor
+  - Web-based editor
+  - Real-time collaboration
 
 ### Will it remain free?
 
@@ -391,7 +348,11 @@ Yes! The project is and will remain free and open-source under MIT License.
 
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
-- [LLM Integration](LLM-Integration) (NEW)
+- [LLM Integration](LLM-Integration)
+- [Memory Guide](Memory-Guide)
+- [Export Guide](Export-Guide)
+- [Templates Guide](Templates-Guide)
+- [CLI Guide](CLI-Guide)
 - [API Reference](API-Reference)
 - [Examples](Examples)
 - [Home](Home)
