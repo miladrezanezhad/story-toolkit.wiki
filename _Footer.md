@@ -1,6 +1,6 @@
 
 ---
-<div align="center">
+
 
 # 📚 Story Development Toolkit
 
@@ -48,38 +48,6 @@
 
 ---
 
-### 💡 Quick Examples
-
-```python
-# v1.0.0 - Core
-from story_toolkit import StoryToolkit
-toolkit = StoryToolkit()
-story = toolkit.create_story("fantasy", "courage")
-
-# v2.0.0 - AI Dialogue
-from story_toolkit.llm import LLMFactory, LLMProvider
-llm = LLMFactory.create_backend(provider=LLMProvider.MOCK)
-toolkit = StoryToolkit(llm_backend=llm)
-dialogue = toolkit.dialogue_gen.generate_dialogue("Hero", "Villain", use_advanced=True)
-
-# v2.1.0 - Memory
-toolkit = StoryToolkit(memory_backend="sqlite")
-story = toolkit.create_story("fantasy", "courage", save_to_memory=True)
-
-# v2.2.0 - Export
-from story_toolkit.exporters import PDFExporter, ExportConfig
-config = ExportConfig(title="My Story", author="Me")
-exporter = PDFExporter(config)
-exporter.export(story, "my_story.pdf")
-
-# v2.2.1 - Templates
-story = toolkit.use_template("hero_journey")
-
-# v2.2.2 - CLI
-# $ story-toolkit story new --genre fantasy --theme courage
-```
-
----
 
 ### 🔗 Connect
 
