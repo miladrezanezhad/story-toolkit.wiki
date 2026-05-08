@@ -1,10 +1,10 @@
 
 ---
-
+<div align="center">
 
 # 📚 Story Development Toolkit
 
-### *Write Stories, Not Code — But You Can Do Both*
+**Write Stories, Not Code — But You Can Do Both**
 
 [![GitHub stars](https://img.shields.io/github/stars/miladrezanezhad/story-toolkit?style=social)](https://github.com/miladrezanezhad/story-toolkit)
 [![PyPI version](https://img.shields.io/pypi/v/story-toolkit)](https://pypi.org/project/story-toolkit/)
@@ -13,109 +13,50 @@
 
 ---
 
-### 🚀 Quick Links
+### 🚀 Quick Navigation
 
-| [🏠 Home](Home) | [📦 Installation](Installation) | [🚀 Getting Started](Getting-Started) | [📖 API Reference](API-Reference) | [💡 Examples](Examples) | [❓ FAQ](FAQ) |
+| [🏠 Home](Home) | [📦 Install](Installation) | [🚀 Start](Getting-Started) | [📖 API](API-Reference) | [💡 Examples](Examples) | [❓ FAQ](FAQ) |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 
-### 🤖 Features by Version
+---
+
+### ✨ Version Features
 
 | Version | Features |
 |:--------|:---------|
-| **v1.0.0** | 🎭 Character | 📚 Plot | 💬 Dialogue | 🌍 World | 🔍 Coherence |
-| **v2.0.0** | 🤖 LLM | 🎨 AI Dialogue | 🎭 4 Dialogue Styles | 🔧 Mock Backend |
-| **v2.1.0** | 💾 SQLite Memory | 📅 Timeline Events | 💾 Story Persistence |
-| **v2.2.0** | 📄 PDF Export | 📘 EPUB Export | 🌐 HTML Export | 👁️ Bionic Reading |
-| **v2.2.1** | 📋 Hero's Journey | 🎬 3-Act | 🕵️ Mystery | 💕 Romance | 👻 Horror |
-| **v2.2.2** | 💻 CLI Tool | 📝 story new | 📋 template list | 🔧 template use |
+| **v1.0.0** | 🎭 Character · 📚 Plot · 💬 Dialogue · 🌍 World · 🔍 Coherence |
+| **v2.0.0** | 🤖 LLM · 🎨 AI Dialogue · 🎭 4 Styles |
+| **v2.1.0** | 💾 SQLite · 📅 Timeline Events |
+| **v2.2.0** | 📄 PDF · 📘 EPUB · 🌐 HTML · 👁️ Bionic |
+| **v2.2.1** | 📋 5 Story Templates |
+| **v2.2.2** | 💻 CLI Tool |
 
 ---
 
-### 📊 Project Stats
+### 🔗 Links
 
-```
-╔═══════════════════════════════════════════════════════════════════╗
-║                                                                   ║
-║   ⭐ GitHub Stars: 1+                                            ║
-║   📦 PyPI Downloads: Growing                                     ║
-║   🧪 Tests: 30+ (100% passing)                                  ║
-║   📚 Docs: English & Persian                                     ║
-║   🐍 Python: 3.11+                                               ║
-║   📄 License: MIT                                                ║
-║                                                                   ║
-╚═══════════════════════════════════════════════════════════════════╝
-```
+[<i class="fa-brands fa-github"></i> GitHub](https://github.com/miladrezanezhad/story-toolkit) · 
+[<i class="fa-brands fa-python"></i> PyPI](https://pypi.org/project/story-toolkit/) · 
+[<i class="fa-regular fa-envelope"></i> Issues](https://github.com/miladrezanezhad/story-toolkit/issues)
 
 ---
 
+### 💻 Quick CLI
 
-### 🔗 Connect
-
-| [<img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/github.svg" width="20"> GitHub](https://github.com/miladrezanezhad/story-toolkit) | [<img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/pypi.svg" width="20"> PyPI](https://pypi.org/project/story-toolkit/) | [<img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/gmail.svg" width="20"> Issues](https://github.com/miladrezanezhad/story-toolkit/issues) | [<img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/discord.svg" width="20"> Discussions](https://github.com/miladrezanezhad/story-toolkit/discussions) |
-|:---:|:---:|:---:|:---:|
-
----
-
-### 📝 Changelog Highlights
-
-**v2.2.2** (Latest)
-- ✅ CLI Tool
-- ✅ 5 Pre-built Templates
-- ✅ SQLite Memory
-- ✅ PDF/EPUB/HTML Export
-- ✅ LLM Integration
-
----
-
-### 🙏 Support
-
-If you find this project useful, please consider:
-
-- ⭐ **Starring** the repository on GitHub
-- 🐛 **Reporting bugs** via Issues
-- 💡 **Suggesting features**
-- 📝 **Improving documentation**
-- 🔀 **Contributing** code
-
----
-
-### 📄 License
-
-```
-MIT License
-
-Copyright (c) 2026 Milad Rezanezhad
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
+```bash
+story-toolkit story new --genre fantasy --theme courage
+story-toolkit template list
+story-toolkit template use hero_journey
 ```
 
 ---
 
-### 👤 Author
+### 📝 License
 
-**Milad Rezanezhad**
+MIT License · Built with ❤️ for writers and developers
 
-- GitHub: [@miladrezanezhad](https://github.com/miladrezanezhad)
-- Project: [story-toolkit](https://github.com/miladrezanezhad/story-toolkit)
-- Email: milad.rezanezhad@example.com
+**Story Development Toolkit v2.2.2** — [Milad Rezanezhad](https://github.com/miladrezanezhad)
 
----
-
-<div align="center">
-    <sub>
-        Built with ❤️ for writers and developers
-    </sub>
-    <br>
-    <sub>
-        <a href="https://github.com/miladrezanezhad/story-toolkit">Story Development Toolkit</a> • 
-        <a href="https://github.com/miladrezanezhad/story-toolkit/blob/main/LICENSE">MIT License</a>
-    </sub>
-    <br>
-    <sub>
-        <b>v2.2.2</b> — <i>Write Your Next Great Story</i>
-    </sub>
 </div>
 
----
+--- 
