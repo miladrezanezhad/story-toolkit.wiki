@@ -21,7 +21,7 @@
 
 ## 📊 Project Info
 
-- **Version:** 1.0.0
+- **Version:** 2.0.0
 - **License:** MIT
 - **Python:** 3.11+
 - **Author:** Milad Rezanezhad
